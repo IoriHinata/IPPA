@@ -1,0 +1,44 @@
+name: Unreal Android package
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Unreal build configuration
+        required: true
+        default: Development
+        type: choice
+        options:
+          - Development
+          - Shipping
+
+# Requires a self-hosted runner labelled unreal-engine-5.5 and android.
+jobs:
+  package:
+    runs-on: [self-hosted, unreal-engine-5.5, android]
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Unreal and Android toolchain
+        shell: bash
+        run: |
+          test -n "${UE_ROOT:-}"
+          test -f "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh"
+          test -n "${ANDROID_HOME:-}"
+          test -n "${JAVA_HOME:-}"
+          "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" Turnkey -command=VerifySdk -platform=Android -utf8output
+      - name: Package Android ARM64
+        shell: bash
+        run: |
+          "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+            -project="$GITHUB_WORKSPACE/IPPA.uproject" \
+            -noP4 -platform=Android -clientconfig="${{ inputs.configuration }}" \
+            -cook -build -stage -pak -archive \
+            -archivedirectory="$GITHUB_WORKSPACE/artifacts" \
+            -utf8output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IPPA-Android-ARM64
+          path: artifacts/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
