@@ -1,0 +1,10 @@
+# Install the API requirements first, then these GPU/AI dependencies.
+-r requirements.txt
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
+torch>=2.6.0
+transformers>=4.51.0
+diffusers>=0.33.0
+accelerate>=1.6.0
+safetensors>=0.5.3
+trimesh>=4.6.8
