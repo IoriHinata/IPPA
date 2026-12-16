@@ -2,15 +2,17 @@
 
 FastAPI accepts JPG, PNG and WebP uploads and schedules an asynchronous photo-to-scene job.
 
-## Run
+## Install and run
 
-Python 3.11+ is recommended. Install PyTorch for the target CUDA/CPU platform first (see https://pytorch.org/get-started/locally/), then:
+Python 3.11+ is recommended. Install PyTorch for the target CUDA/CPU platform first (see https://pytorch.org/get-started/locally/).
 
 ```bash
 cd Backend
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# For actual AI processing, also install the inference stack:
+pip install -r requirements-ai.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
