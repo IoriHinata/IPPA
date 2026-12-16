@@ -1,6 +1,12 @@
 name: Unreal Android package
 
 on:
+  push:
+    paths:
+      - "IPPA.uproject"
+      - "Source/**"
+      - "Config/**"
+      - ".github/workflows/android-package.yml"
   workflow_dispatch:
     inputs:
       configuration:
@@ -30,9 +36,10 @@ jobs:
       - name: Package Android ARM64
         shell: bash
         run: |
+          CONFIG="${{ inputs.configuration || 'Development' }}"
           "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
             -project="$GITHUB_WORKSPACE/IPPA.uproject" \
-            -noP4 -platform=Android -clientconfig="${{ inputs.configuration }}" \
+            -noP4 -platform=Android -clientconfig="$CONFIG" \
             -cook -build -stage -pak -archive \
             -archivedirectory="$GITHUB_WORKSPACE/artifacts" \
             -utf8output
