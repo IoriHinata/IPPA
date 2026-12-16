@@ -1,0 +1,25 @@
+name: Backend validation
+
+on:
+  push:
+    paths:
+      - "Backend/**"
+      - ".github/workflows/backend-check.yml"
+  pull_request:
+    paths:
+      - "Backend/**"
+      - ".github/workflows/backend-check.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r Backend/requirements.txt
+      - run: python -m compileall -q Backend/app
+      - run: |
+          cd Backend
+          python -c "from app.main import app; assert app.title == 'IPPA Photo-to-World API'"
