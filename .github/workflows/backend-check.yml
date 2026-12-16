@@ -21,6 +21,7 @@ jobs:
           python-version: "3.11"
       - run: pip install fastapi==0.115.12 uvicorn[standard]==0.34.2 python-multipart==0.0.20 pillow==11.2.1 pydantic==2.11.4 httpx==0.28.1 pytest==8.3.5
       - run: python -m compileall -q Backend/app Backend/tests
-      - run: |
-          cd Backend
-          pytest -q
+      - name: Run API tests
+        env:
+          PYTHONPATH: Backend
+        run: pytest -q Backend/tests
