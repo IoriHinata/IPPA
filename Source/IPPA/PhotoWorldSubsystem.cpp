@@ -4,6 +4,7 @@
 #include "Interfaces/IHttpResponse.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Guid.h"
+#include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Dom/JsonObject.h"
@@ -32,7 +33,7 @@ void UPhotoWorldSubsystem::UploadImageFromPath(const FString& ImagePath)
     Body.Append(reinterpret_cast<const uint8*>(FooterUtf8.Get()), FooterUtf8.Length());
 
     TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = FHttpModule::Get().CreateRequest();
-    Request->SetURL(ServerUrl / TEXT("api/v1/jobs"));
+    Request->SetURL(FPaths::Combine(ServerUrl, TEXT("api/v1/jobs")));
     Request->SetVerb(TEXT("POST"));
     Request->SetHeader(TEXT("Content-Type"), TEXT("multipart/form-data; boundary=") + Boundary);
     Request->SetContent(Body);
@@ -46,7 +47,7 @@ void UPhotoWorldSubsystem::UploadImageFromPath(const FString& ImagePath)
 void UPhotoWorldSubsystem::CheckJob(const FString& JobId)
 {
     TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = FHttpModule::Get().CreateRequest();
-    Request->SetURL(ServerUrl / TEXT("api/v1/jobs/") + JobId);
+    Request->SetURL(FPaths::Combine(ServerUrl, TEXT("api/v1/jobs/") + JobId));
     Request->SetVerb(TEXT("GET"));
     Request->OnProcessRequestComplete().BindLambda(
         [this, JobId](FHttpRequestPtr Req, FHttpResponsePtr Res, bool bOk)
