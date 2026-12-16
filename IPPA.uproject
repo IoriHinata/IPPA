@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.5",
+  "Category": "Games",
+  "Description": "IPPA photo-to-world mobile reconstruction app",
+  "Modules": [
+    {
+      "Name": "IPPA",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
