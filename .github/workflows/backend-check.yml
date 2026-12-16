@@ -9,6 +9,7 @@ on:
     paths:
       - "Backend/**"
       - ".github/workflows/backend-check.yml"
+  workflow_dispatch:
 
 jobs:
   validate:
@@ -18,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r Backend/requirements.txt
+      - run: pip install fastapi==0.115.12 uvicorn[standard]==0.34.2 python-multipart==0.0.20 pillow==11.2.1 pydantic==2.11.4 numpy==2.2.6
       - run: python -m compileall -q Backend/app
       - run: |
           cd Backend
